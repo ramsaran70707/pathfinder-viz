@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pathfinder: Search Algorithm Visualizer</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">◆</span>
+      <h1>Pathfinder</h1>
+    </div>
+    <div class="controls">
+      <label>Algorithm
+        <select id="algorithm"></select>
+      </label>
+      <label>Maze
+        <select id="maze">
+          <option value="">None</option>
+        </select>
+      </label>
+      <label class="speed">Speed
+        <input id="speed" type="range" min="1" max="100" value="80">
+      </label>
+      <button id="run" class="primary">Visualize</button>
+      <button id="compare">Compare all</button>
+      <button id="clear-path">Clear path</button>
+      <button id="clear-board">Clear board</button>
+    </div>
+  </header>
+
+  <section class="legend">
+    <span><i class="cell start"></i>Start</span>
+    <span><i class="cell end"></i>Target</span>
+    <span><i class="cell wall"></i>Wall</span>
+    <span><i class="cell weight"></i>Weight ×5</span>
+    <span><i class="cell visited"></i>Explored</span>
+    <span><i class="cell path"></i>Shortest path</span>
+    <span class="hint">Drag to draw walls · hold <kbd>W</kbd> and drag for weights · drag ◉ and ◎ to move them</span>
+  </section>
+
+  <p id="info" class="info"></p>
+
+  <main>
+    <div id="grid" class="grid" role="grid" aria-label="Pathfinding grid"></div>
+  </main>
+
+  <section id="stats" class="stats" hidden></section>
+
+  <dialog id="compare-dialog">
+    <h2>Algorithm comparison</h2>
+    <p class="muted">Every algorithm run on the current board, without animation.</p>
+    <table>
+      <thead><tr><th>Algorithm</th><th>Explored</th><th>Path length</th><th>Path cost</th><th>Time</th><th>Result</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

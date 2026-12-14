@@ -1,0 +1,12 @@
+{
+  "name": "pathfinder-viz",
+  "version": "1.0.0",
+  "description": "Interactive visualizer for graph search algorithms: A*, Dijkstra, BFS, DFS, Greedy and Bidirectional BFS",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve -l 5173 .",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
